@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Complete Futures Trading Guide for Forex Traders | Vedic Trades</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    :root {
+      --bg: #ffffff;
+      --bg-secondary: #f7f6f3;
+      --text: #37352f;
+      --text-secondary: #6b6b6b;
+      --text-muted: #9b9a97;
+      --border: #e9e9e7;
+      --highlight: #fff3a3;
+      --callout-yellow: #fef9e6;
+      --callout-blue: #e7f3ff;
+      --callout-green: #e6f6e6;
+      --callout-red: #fde8e8;
+      --code-bg: #f1f1ef;
+      --cover-bg: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    }
+    
+    [data-theme="dark"] {
+      --bg: #191919;
+      --bg-secondary: #252525;
+      --text: #e0e0e0;
+      --text-secondary: #a0a0a0;
+      --text-muted: #707070;
+      --border: #333333;
+      --highlight: #4a4520;
+      --callout-yellow: #2d2a1a;
+      --callout-blue: #1a2433;
+      --callout-green: #1a2a1a;
+      --callout-red: #2d1a1a;
+      --code-bg: #2a2a2a;
+      --cover-bg: linear-gradient(135deg, #0f0f1a 0%, #0d1520 50%, #081828 100%);
+    }
+    
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 16px;
+      transition: background 0.3s, color 0.3s;
+    }
+    
+    .page {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 80px 24px 120px;
+    }
+    
+    .theme-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      z-index: 100;
+      transition: all 0.3s;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    
+    .theme-toggle:hover { transform: scale(1.05); }
+    .theme-toggle .sun { display: none; }
+    .theme-toggle .moon { display: block; }
+    [data-theme="dark"] .theme-toggle .sun { display: block; }
+    [data-theme="dark"] .theme-toggle .moon { display: none; }
+    
+    .cover {
+      width: 100vw;
+      margin-left: calc(-50vw + 50%);
+      height: 280px;
+      background: var(--cover-bg);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .cover::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: 
+        radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 50%, rgba(34, 197, 94, 0.1) 0%, transparent 50%);
+    }
+    
+    .cover-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.05;
+      background-image: 
+        linear-gradient(rgba(255,255,255,.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.1) 1px, transparent 1px);
+      background-size: 50px 50px;
+    }
+    
+    .icon { font-size: 72px; margin-top: -40px; margin-bottom: 16px; }
+    
+    h1 {
+      font-family: 'Merriweather', Georgia, serif;
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    
+    .subtitle { color: var(--text-muted); font-size: 14px; margin-bottom: 8px; }
+    .blog-link { font-size: 14px; color: var(--text-muted); margin-bottom: 32px; }
+    .blog-link a { color: var(--text-secondary); font-weight: 500; }
+    
+    .properties {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 24px;
+      padding: 16px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 40px;
+      font-size: 14px;
+    }
+    
+    .property { display: flex; align-items: center; gap: 8px; }
+    .property-label { color: var(--text-muted); }
+    .property-value { color: var(--text); }
+    
+    .tag { background: #e8f5e9; color: #2e7d32; padding: 2px 8px; border-radius: 3px; font-size: 12px; font-weight: 500; }
+    [data-theme="dark"] .tag { background: #1a2a1a; color: #6abf6a; }
+    .tag.blue { background: #e3f2fd; color: #1565c0; }
+    [data-theme="dark"] .tag.blue { background: #1a2433; color: #64b5f6; }
+    .tag.purple { background: #f3e5f5; color: #7b1fa2; }
+    [data-theme="dark"] .tag.purple { background: #261a2e; color: #ce93d8; }
+    .tag.orange { background: #fff3e0; color: #e65100; }
+    [data-theme="dark"] .tag.orange { background: #2d2118; color: #ffb74d; }
+    .tag.gold { background: #fff8e1; color: #f57f17; }
+    [data-theme="dark"] .tag.gold { background: #2d2614; color: #ffd54f; }
+
+    h2 { font-size: 24px; font-weight: 600; margin: 48px 0 16px; color: var(--text); }
+    h3 { font-size: 18px; font-weight: 600; margin: 32px 0 12px; color: var(--text); }
+    p { margin-bottom: 16px; color: var(--text); }
+    
+    .callout { background: var(--bg-secondary); border-radius: 4px; padding: 16px 16px 16px 48px; position: relative; margin: 24px 0; }
+    .callout-icon { position: absolute; left: 16px; top: 16px; font-size: 18px; }
+    .callout.blue { background: var(--callout-blue); }
+    .callout.green { background: var(--callout-green); }
+    .callout.yellow { background: var(--callout-yellow); }
+    .callout.red { background: var(--callout-red); }
+    
+    .quote { border-left: 3px solid var(--text); padding-left: 16px; margin: 24px 0; font-style: italic; color: var(--text-secondary); }
+    
+    .table-wrapper { margin: 24px 0; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 8px 12px; border: 1px solid var(--border); }
+    th { background: var(--bg-secondary); font-weight: 600; }
+    
+    .highlight-num { background: var(--code-bg); padding: 2px 6px; border-radius: 3px; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 14px; }
+    
+    hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+    
+    .toggle { margin: 16px 0; }
+    .toggle-header { display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 8px 0; font-weight: 500; }
+    .toggle-header::before { content: '▶'; font-size: 10px; transition: transform 0.2s; }
+    .toggle.open .toggle-header::before { transform: rotate(90deg); }
+    .toggle-content { display: none; padding-left: 24px; }
+    .toggle.open .toggle-content { display: block; }
+    
+    ul, ol { margin: 16px 0; padding-left: 24px; }
+    li { margin: 8px 0; }
+    
+    a { color: var(--text); text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 2px; }
+    a:hover { text-decoration-color: var(--text); }
+    
+    .inline-highlight { background: var(--highlight); padding: 0 2px; }
+    
+    .subtle-cta { margin: 40px 0; padding: 20px 0; border-top: 1px solid var(--border); font-size: 14px; color: var(--text-secondary); }
+    .subtle-cta a { color: var(--text); font-weight: 500; }
+    
+    .math-block { background: var(--bg-secondary); border-radius: 4px; padding: 20px 24px; margin: 24px 0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 14px; overflow-x: auto; }
+    .math-block .equation { margin: 8px 0; }
+    .math-block .result { color: #22c55e; font-weight: 600; }
+    .math-block .loss { color: #ef4444; font-weight: 600; }
+    
+    .roadmap { margin: 32px 0; }
+    .roadmap-item { display: flex; gap: 16px; margin-bottom: 24px; }
+    .roadmap-marker { width: 32px; height: 32px; background: #22c55e; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 600; font-size: 14px; flex-shrink: 0; }
+    .roadmap-content h4 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+    .roadmap-content p { font-size: 14px; color: var(--text-secondary); margin: 0; }
+    
+    .vs-block { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0; }
+    .vs-card { background: var(--bg-secondary); border-radius: 4px; padding: 16px; }
+    .vs-card h4 { font-size: 14px; font-weight: 600; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+    .vs-card ul { margin: 0; padding-left: 18px; font-size: 14px; }
+    .vs-card li { margin: 4px 0; color: var(--text-secondary); }
+
+    @media (max-width: 540px) {
+      .vs-block { grid-template-columns: 1fr; }
+      h1 { font-size: 30px; }
+    }
+
+    .footer { margin-top: 80px; padding-top: 24px; border-top: 1px solid var(--border); font-size: 14px; color: var(--text-muted); text-align: center; }
+
+    .toc { background: var(--bg-secondary); border-radius: 4px; padding: 20px 24px; margin: 32px 0; }
+    .toc h3 { margin: 0 0 12px; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); }
+    .toc ol { margin: 0; padding-left: 20px; }
+    .toc li { margin: 6px 0; font-size: 14px; }
+    .toc a { color: var(--text-secondary); text-decoration: none; }
+    .toc a:hover { color: var(--text); text-decoration: underline; text-decoration-color: var(--border); }
+
+    .section-label { display: inline-block; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+  <button class="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode">
+    <span class="moon">🌙</span>
+    <span class="sun">☀️</span>
+  </button>
+
+  <div class="cover">
+    <div class="cover-pattern"></div>
+  </div>
+  
+  <div class="page">
+    <div class="icon">📊</div>
+    
+    <h1>The Complete Futures Guide for Forex Traders</h1>
+    <p class="subtitle">NQ, MNQ, GC, MGC — contract sizes, lot equivalents, tick values, and why futures execution is just better.</p>
+    <p class="blog-link">Platform setup? See the <a href="https://tradovate-guide.vercel.app/" target="_blank">Tradovate Setup Guide</a> →</p>
+    
+    <div class="properties">
+      <div class="property">
+        <span class="property-label">Nasdaq</span>
+        <span class="tag blue">NQ / MNQ</span>
+      </div>
+      <div class="property">
+        <span class="property-label">Gold</span>
+        <span class="tag gold">GC / MGC</span>
+      </div>
+      <div class="property">
+        <span class="property-label">Exchange</span>
+        <span class="tag">CME / COMEX</span>
+      </div>
+      <div class="property">
+        <span class="property-label">Audience</span>
+        <span class="tag purple">Forex Switchers</span>
+      </div>
+      <div class="property">
+        <span class="property-label">Difficulty</span>
+        <span class="tag orange">Beginner Friendly</span>
+      </div>
+    </div>
+
+    <div class="callout" style="background: linear-gradient(135deg, var(--callout-blue), var(--callout-green)); border-left: 3px solid #22c55e; margin-bottom: 32px;">
+      <span class="callout-icon">🔥</span>
+      <strong>Limited offer:</strong> <a href="https://lucidtrading.com/ref/vedictrades/" target="_blank">Lucid Trading</a> is running <strong>40% off</strong> on all funded accounts right now — no evaluations, no challenges, just a funded account and start trading NQ & Gold. <a href="https://lucidtrading.com/ref/vedictrades/" target="_blank"><strong>Claim it before it's gone →</strong></a>
+    </div>
+    
+    <p>If you've been trading Forex and feel like something's off — weird fills, spreads eating into your profits, brokers working against you — you're not imagining things. <span class="inline-highlight">Futures fix almost every structural problem Forex has.</span></p>
+    
+    <p>This guide breaks down exactly how the two most popular futures instruments work — <strong>NQ (Nasdaq-100)</strong> and <strong>GC (Gold)</strong> — how the contract sizes compare to what you already know from Forex lots, and why most serious traders eventually make the switch.</p>
+
+    <div class="toc">
+      <h3>In This Guide</h3>
+      <ol>
+        <li><a href="#what-are-futures">What Are Futures & Why They're the Forex Killer</a></li>
+        <li><a href="#nq-contracts">NQ Futures — Micro vs. Mini Nasdaq</a></li>
+        <li><a href="#gc-contracts">GC Futures — Micro vs. Standard Gold</a></li>
+        <li><a href="#forex-comparison">Forex Lots vs. Futures Contracts (Side-by-Side)</a></li>
+        <li><a href="#tick-value">Understanding Ticks & Points (NQ + GC)</a></li>
+        <li><a href="#rollovers">Contract Expiry & Rollovers</a></li>
+        <li><a href="#contract-limits">No Margin — Just Contract Limits</a></li>
+        <li><a href="#advantages">Why Futures Execution Is Superior</a></li>
+        <li><a href="#no-1-percent">Forget the 1% Rule — Here's What Actually Works</a></li>
+        <li><a href="#getting-started">Getting Started with Funded Accounts</a></li>
+        <li><a href="#platform">Platform & Charting Setup</a></li>
+      </ol>
+    </div>
+
+    <!-- SECTION 1 -->
+    <h2 id="what-are-futures">What Are Futures & Why They're the Forex Killer</h2>
+    
+    <p>Futures are standardized contracts traded on centralized, regulated exchanges. Unlike Forex, which is an over-the-counter (OTC) market where your broker is often the counterparty to your trade, <span class="inline-highlight">futures trade on exchanges like the CME and COMEX</span>. Every buyer is matched with a real seller. No dealing desk. No conflict of interest.</p>
+    
+    <p>The two most popular futures instruments for day traders are:</p>
+    <ul>
+      <li><strong>NQ (E-mini Nasdaq-100)</strong> — tracks the top 100 non-financial Nasdaq companies (Apple, Microsoft, Nvidia, Meta). Traded on the <strong>CME</strong>. Fast-moving, tech-heavy, excellent for momentum and scalping.</li>
+      <li><strong>GC (Gold Futures)</strong> — tracks the spot price of gold. Traded on <strong>COMEX</strong> (a division of CME Group). Trending instrument, great for swing-style day trades and macro plays.</li>
+    </ul>
+    
+    <div class="callout blue">
+      <span class="callout-icon">💡</span>
+      <strong>Key difference from Forex:</strong> In Forex, your broker can be the one taking the other side of your trade — they profit when you lose. In futures, the exchange matches all orders in a transparent order book. Your broker is just the gateway. This applies to both NQ and GC.
+    </div>
+    
+    <p>Both NQ and GC are among the most liquid instruments in the world. They move cleanly, respect technical levels, and offer the kind of execution that makes going back to Forex feel like trading in quicksand.</p>
+
+    <div class="callout yellow">
+      <span class="callout-icon">🤔</span>
+      <strong>NQ or GC — which should I trade?</strong> If you traded EUR/USD, GBP/USD, or indices in Forex, NQ will feel most natural — it's fast and volatile. If you traded XAU/USD (Gold), GC is literally the same underlying asset but with drastically better execution. Many traders trade both depending on what's moving.
+    </div>
+
+    <!-- SECTION 2 - NQ -->
+    <h2 id="nq-contracts">NQ Futures — Micro vs. Mini Nasdaq</h2>
+    <span class="section-label">📈 Nasdaq-100 Futures</span>
+    
+    <p>NQ futures come in two sizes. This is probably the first thing that'll confuse you as a Forex trader, but it maps directly to something you already understand.</p>
+    
+    <div class="table-wrapper">
+      <table>
+        <tr>
+          <th>Contract</th>
+          <th>Symbol</th>
+          <th>$ per Point</th>
+          <th>$ per Tick</th>
+          <th>Tick Size</th>
+        </tr>
+        <tr>
+          <td><strong>E-mini NQ</strong></td>
+          <td><span class="highlight-num">NQ</span></td>
+          <td><span class="highlight-num">$20</span></td>
+          <td><span class="highlight-num">$5.00</span></td>
+          <td>0.25</td>
+        </tr>
+        <tr>
+          <td><strong>Micro E-mini NQ</strong></td>
+          <td><span class="highlight-num">MNQ</span></td>
+          <td><span class="highlight-num">$2</span></td>
+          <td><span class="highlight-num">$0.50</span></td>
+          <td>0.25</td>
+        </tr>
+      </table>
+    </div>
+    
+    <div class="callout yellow">
+      <span class="callout-icon">⚡</span>
+      <strong>The Micro is exactly 1/10th the size of the Mini.</strong> Same price action, same chart, same market — just a smaller contract. Think of 10 MNQ Micros = 1 NQ Mini. The examples below make it crystal clear.
+    </div>
+    
+    <h3>See It in Action</h3>
+    <p>Let's say NQ is trading at <span class="highlight-num">21,350.00</span> and you go long (buy). Price moves up 1 point to <span class="highlight-num">21,351.00</span>:</p>
+
+    <div class="math-block">
+      <div class="equation"><strong>With 1 NQ Mini:</strong></div>
+      <div class="equation">Buy at 21,350.00 → Price hits 21,351.00</div>
+      <div class="equation">1 point × $20/point = <span class="result">+$20 profit</span></div>
+      <br>
+      <div class="equation"><strong>With 1 MNQ Micro:</strong></div>
+      <div class="equation">Buy at 21,350.00 → Price hits 21,351.00</div>
+      <div class="equation">1 point × $2/point = <span class="result">+$2 profit</span></div>
+      <br>
+      <div class="equation"><strong>Now a bigger move — price runs to 21,360.00 (+10 pts):</strong></div>
+      <div class="equation">1 NQ Mini: 10 pts × $20 = <span class="result">+$200</span></div>
+      <div class="equation">1 MNQ Micro: 10 pts × $2 = <span class="result">+$20</span></div>
+      <div class="equation">5 MNQ Micros: 10 pts × $2 × 5 = <span class="result">+$100</span></div>
+      <br>
+      <div class="equation" style="color: var(--text-muted);">If price drops to 21,340.00 instead (-10 pts), the losses are the same numbers — just red.</div>
+    </div>
+
+    <p>NQ regularly moves <strong>100–300+ points</strong> in a single session. It's fast, volatile, and packed with intraday opportunities. If you like action, this is your instrument.</p>
+
+    <h3>When to Use Which</h3>
+    <ul>
+      <li><strong>MNQ (Micro)</strong> — Learning, prop firms, accounts under $50K, precise scaling</li>
+      <li><strong>NQ (Mini)</strong> — Larger accounts, experienced traders, when you need size without managing 10+ Micro contracts</li>
+    </ul>
+
+    <!-- SECTION 3 - GC -->
+    <h2 id="gc-contracts">GC Futures — Micro vs. Standard Gold</h2>
+    <span class="section-label">🥇 Gold Futures</span>
+    
+    <p>If you've been trading XAU/USD in Forex, this is going to feel like coming home — except the execution is light-years better. GC futures track the exact same gold price you're used to, but on a real exchange instead of through a dealing desk.</p>
+    
+    <div class="table-wrapper">
+      <table>
+        <tr>
+          <th>Contract</th>
+          <th>Symbol</th>
+          <th>$ per Point</th>
+          <th>$ per Tick</th>
+          <th>Tick Size</th>
+        </tr>
+        <tr>
+          <td><strong>Gold Futures (Standard)</strong></td>
+          <td><span class="highlight-num">GC</span></td>
+          <td><span class="highlight-num">$100</span></td>
+          <td><span class="highlight-num">$10.00</span></td>
+          <td>0.10</td>
+        </tr>
+        <tr>
+          <td><strong>Micro Gold Futures</strong></td>
+          <td><span class="highlight-num">MGC</span></td>
+          <td><span class="highlight-num">$10</span></td>
+          <td><span class="highlight-num">$1.00</span></td>
+          <td>0.10</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="callout yellow">
+      <span class="callout-icon">⚡</span>
+      <strong>MGC is exactly 1/10th the size of GC.</strong> Same price, same chart, same market — just a smaller contract. The tick size on gold is 0.10, not 0.25 like NQ — so the minimum price movement is $0.10. See the examples below.
+    </div>
+    
+    <h3>See It in Action</h3>
+    <p>Let's say Gold is trading at <span class="highlight-num">2,935.50</span> and you go long (buy). Price moves up $1.00 to <span class="highlight-num">2,936.50</span>:</p>
+
+    <div class="math-block">
+      <div class="equation"><strong>With 1 GC Standard:</strong></div>
+      <div class="equation">Buy at 2,935.50 → Price hits 2,936.50</div>
+      <div class="equation">$1.00 move × $100/point = <span class="result">+$100 profit</span></div>
+      <br>
+      <div class="equation"><strong>With 1 MGC Micro:</strong></div>
+      <div class="equation">Buy at 2,935.50 → Price hits 2,936.50</div>
+      <div class="equation">$1.00 move × $10/point = <span class="result">+$10 profit</span></div>
+      <br>
+      <div class="equation"><strong>Now a bigger move — price runs to 2,945.50 (+$10):</strong></div>
+      <div class="equation">1 GC Standard: $10 × $100 = <span class="result">+$1,000</span></div>
+      <div class="equation">1 MGC Micro: $10 × $10 = <span class="result">+$100</span></div>
+      <div class="equation">5 MGC Micros: $10 × $10 × 5 = <span class="result">+$500</span></div>
+      <br>
+      <div class="equation" style="color: var(--text-muted);">If price drops to 2,925.50 instead (-$10), the losses are the same numbers — just red.</div>
+    </div>
+
+    <p>Gold typically moves <strong>$20–$50+</strong> per session. It trends well, is heavily influenced by macro events (Fed decisions, inflation data, geopolitical tension), and tends to have smoother, more directional moves compared to the choppy nature of NQ.</p>
+
+    <h3>GC vs. XAU/USD — Same Gold, Different Universe</h3>
+    <p>Let's be clear: <span class="inline-highlight">GC futures and XAU/USD are tracking the same gold price.</span> The chart looks identical. But the execution couldn't be more different:</p>
+    
+    <ul>
+      <li><strong>XAU/USD:</strong> Spreads of 20–50 cents ($2–5 per micro lot), broker is counterparty, slippage on news</li>
+      <li><strong>GC / MGC:</strong> 1-tick spread ($1 on MGC during RTH), exchange-traded, clean fills even during NFP</li>
+    </ul>
+    
+    <p>If gold is your instrument, switching from XAU/USD to GC/MGC is the single biggest upgrade you can make.</p>
+    
+    <h3>When to Use Which</h3>
+    <ul>
+      <li><strong>MGC (Micro Gold)</strong> — Learning gold futures, prop firms, precise risk control, smaller accounts</li>
+      <li><strong>GC (Standard Gold)</strong> — Larger accounts, when you want full-size exposure without stacking 10 Micros</li>
+    </ul>
+
+    <!-- SECTION 4 -->
+    <h2 id="forex-comparison">Forex Lots vs. Futures Contracts</h2>
+    
+    <p>This is where it clicks for most Forex traders. You already think in lots — here's how it translates across both instruments:</p>
+    
+    <h3>Nasdaq (NQ)</h3>
+    <div class="table-wrapper">
+      <table>
+        <tr>
+          <th>Forex Concept</th>
+          <th>NQ Futures Equivalent</th>
+          <th>Notes</th>
+        </tr>
+        <tr>
+          <td>1 Standard Lot (100K units)</td>
+          <td>~1 NQ Mini</td>
+          <td>Roughly similar P&L per point move</td>
+        </tr>
+        <tr>
+          <td>1 Mini Lot (10K units)</td>
+          <td>~1 MNQ Micro</td>
+          <td>Great for learning and smaller accounts</td>
+        </tr>
+        <tr>
+          <td>1 Micro Lot (1K units)</td>
+          <td>No direct equivalent</td>
+          <td>MNQ is already small enough for most</td>
+        </tr>
+        <tr>
+          <td>Pip value varies by pair</td>
+          <td>Tick value is <strong>always fixed</strong></td>
+          <td>$0.50/tick on MNQ, $5.00/tick on NQ — always</td>
+        </tr>
+      </table>
+    </div>
+    
+    <h3>Gold (GC)</h3>
+    <div class="table-wrapper">
+      <table>
+        <tr>
+          <th>Forex Concept</th>
+          <th>GC Futures Equivalent</th>
+          <th>Notes</th>
+        </tr>
+        <tr>
+          <td>1 Standard Lot XAU/USD</td>
+          <td>~1 GC Standard</td>
+          <td>1 std lot XAU = 100 oz, 1 GC = 100 oz — same size</td>
+        </tr>
+        <tr>
+          <td>1 Mini Lot XAU/USD</td>
+          <td>~1 MGC Micro</td>
+          <td>1 mini lot = 10 oz, 1 MGC = 10 oz — exact match</td>
+        </tr>
+        <tr>
+          <td>0.01 lot XAU/USD</td>
+          <td>No direct equivalent</td>
+          <td>MGC at 10 oz is the smallest gold future</td>
+        </tr>
+        <tr>
+          <td>$0.10 move on XAU = varies</td>
+          <td>$0.10 move on GC = <strong>always $10</strong></td>
+          <td>$1.00 per tick on MGC, $10.00 on GC — always fixed</td>
+        </tr>
+      </table>
+    </div>
+    
+    <div class="callout green">
+      <span class="callout-icon">✅</span>
+      <strong>The biggest upgrade:</strong> In Forex, your pip value changes depending on the pair, the base currency, and your account currency. In futures, the tick values are <strong>always fixed</strong> — $0.50/tick on MNQ, $1.00/tick on MGC. Your risk calculations become dead simple, no matter what you're trading.
+    </div>
+
+    <p>Let's make it concrete with risk examples for both instruments:</p>
+    
+    <div class="math-block">
+      <div class="equation"><strong>NQ — 10-point stop loss:</strong></div>
+      <div class="equation">1 MNQ: 10 pts × $2/pt = <span class="loss">-$20 risk</span></div>
+      <div class="equation">5 MNQ: 10 pts × $2/pt × 5 = <span class="loss">-$100 risk</span></div>
+      <div class="equation">1 NQ: 10 pts × $20/pt = <span class="loss">-$200 risk</span></div>
+      <br>
+      <div class="equation"><strong>GC — $5.00 stop loss (e.g. 2,650 → 2,645):</strong></div>
+      <div class="equation">1 MGC: $5 × $10/pt = <span class="loss">-$50 risk</span></div>
+      <div class="equation">5 MGC: $5 × $10/pt × 5 = <span class="loss">-$250 risk</span></div>
+      <div class="equation">1 GC: $5 × $100/pt = <span class="loss">-$500 risk</span></div>
+    </div>
+    
+    <p>Compare that to Forex where you'd need to calculate pip value based on pair, account currency, lot size... futures just removes the mental friction entirely.</p>
+
+    <!-- SECTION 5 -->
+    <h2 id="tick-value">Understanding Ticks & Points</h2>
+    
+    <p>In Forex you think in "pips." In futures, you think in <strong>ticks</strong> and <strong>points</strong>. The relationship is different for NQ and GC, so here's both:</p>
+    
+    <h3>NQ (Nasdaq) Tick Structure</h3>
+    <div class="math-block">
+      <div class="equation">1 Point on NQ = <span class="result">4 Ticks</span></div>
+      <div class="equation">1 Tick = <span class="result">0.25 points</span></div>
+      <br>
+      <div class="equation">MNQ: 1 tick = $0.50 → 1 point = <span class="result">$2.00</span></div>
+      <div class="equation">NQ: 1 tick = $5.00 → 1 point = <span class="result">$20.00</span></div>
+    </div>
+    
+    <p>When someone says "NQ moved 50 points today," that's <span class="highlight-num">$1,000</span> per NQ Mini or <span class="highlight-num">$100</span> per MNQ Micro.</p>
+
+    <h3>GC (Gold) Tick Structure</h3>
+    <div class="math-block">
+      <div class="equation">1 Point on GC = <span class="result">10 Ticks</span></div>
+      <div class="equation">1 Tick = <span class="result">$0.10</span></div>
+      <br>
+      <div class="equation">MGC: 1 tick = $1.00 → 1 point ($1.00 move) = <span class="result">$10.00</span></div>
+      <div class="equation">GC: 1 tick = $10.00 → 1 point ($1.00 move) = <span class="result">$100.00</span></div>
+    </div>
+    
+    <p>When someone says "Gold moved $30 today," that's <span class="highlight-num">$3,000</span> per GC Standard or <span class="highlight-num">$300</span> per MGC Micro. Gold moves $20–50+ on most trading days, making it a high-opportunity instrument.</p>
+
+    <div class="callout yellow">
+      <span class="callout-icon">💡</span>
+      <strong>Pro tip for Forex brains:</strong> Stop thinking in pips. Start thinking in dollars. With futures, you know your exact dollar risk before you enter. "I'm risking $50 on this trade" is far more useful than "I'm risking 15 pips on a 0.3 lot" — and with MNQ or MGC, that's exactly how clean it gets.
+    </div>
+
+    <!-- SECTION - Contract Expiry & Rollovers -->
+    <h2 id="rollovers">Contract Expiry & Rollovers</h2>
+
+    <p>This is the one concept that doesn't exist in Forex at all, so pay attention. <span class="inline-highlight">Futures contracts have expiration dates.</span> Unlike EUR/USD which you can hold indefinitely, every futures contract expires on a specific date — and you need to "roll" to the next one.</p>
+
+    <p>In Forex, your position just... stays open. In futures, it's more like a subscription that renews quarterly. Sounds complicated, but it's actually very simple once you understand the cycle.</p>
+
+    <h3>How NQ Rollovers Work</h3>
+
+    <p>NQ contracts expire <strong>quarterly</strong> — on the third Friday of March, June, September, and December. Each contract is identified by a letter and year:</p>
+
+    <div class="math-block">
+      <div class="equation"><strong>NQ Contract Months:</strong></div>
+      <div class="equation"><span class="result">H</span> = March &nbsp;&nbsp; <span class="result">M</span> = June &nbsp;&nbsp; <span class="result">U</span> = September &nbsp;&nbsp; <span class="result">Z</span> = December</div>
+      <br>
+      <div class="equation"><strong>Example:</strong></div>
+      <div class="equation">NQH26 = NQ Mini expiring March 2026</div>
+      <div class="equation">MNQM26 = MNQ Micro expiring June 2026</div>
+      <br>
+      <div class="equation"><strong>Rollover happens:</strong></div>
+      <div class="equation">Second Thursday before expiration (8 days before)</div>
+      <div class="equation">This is when volume shifts from the current to the next contract</div>
+    </div>
+
+    <p>On rollover day, the "front month" (the contract everyone is trading) shifts to the next quarter. For example, in mid-March, traders move from the March contract (H) to the June contract (M). The old contract still trades until expiry, but liquidity dries up fast — you want to be in the new contract before that happens.</p>
+
+    <div class="callout blue">
+      <span class="callout-icon">💡</span>
+      <strong>What does this mean for you practically?</strong> About a week before expiration, you close any positions on the old contract and start trading the new one. On Tradovate, you'll see both contracts listed — just switch your chart and order entry to the new symbol. That's it. No fees, no penalties.
+    </div>
+
+    <h3>How GC Rollovers Work</h3>
+
+    <p>Gold is slightly different. GC contracts are listed for <strong>every even month</strong> — February, April, June, August, October, December — but not all months are equally liquid.</p>
+
+    <div class="math-block">
+      <div class="equation"><strong>GC Contract Months:</strong></div>
+      <div class="equation"><span class="result">G</span> = Feb &nbsp; <span class="result">J</span> = Apr &nbsp; <span class="result">M</span> = Jun &nbsp; <span class="result">Q</span> = Aug &nbsp; <span class="result">V</span> = Oct &nbsp; <span class="result">Z</span> = Dec</div>
+      <br>
+      <div class="equation"><strong>Most liquid months (where volume concentrates):</strong></div>
+      <div class="equation"><span class="result">February, April, June, August, December</span></div>
+      <br>
+      <div class="equation"><strong>Example:</strong></div>
+      <div class="equation">GCM26 = Gold Standard expiring June 2026</div>
+      <div class="equation">MGCQ26 = Micro Gold expiring August 2026</div>
+      <br>
+      <div class="equation"><strong>Rollover happens:</strong></div>
+      <div class="equation">Typically the last few trading days before the front month expires</div>
+      <div class="equation">Volume shifts to the next active month</div>
+    </div>
+
+    <p>The key difference from NQ: gold rolls more frequently (roughly every 2 months vs. every 3), and the "active" month can sometimes skip a contract. For example, traders might roll from February directly to April, skipping any in-between. Just follow where the volume is — that's always the contract you want to be in.</p>
+
+    <h3>How to Handle Rollovers (Step by Step)</h3>
+
+    <div class="roadmap">
+      <div class="roadmap-item">
+        <div class="roadmap-marker">1</div>
+        <div class="roadmap-content">
+          <h4>Know your rollover dates</h4>
+          <p>Mark them on your calendar. NQ rolls ~8 days before quarterly expiry. GC rolls in the last few days of the expiring month. Most platforms and prop firms will notify you.</p>
+        </div>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-marker">2</div>
+        <div class="roadmap-content">
+          <h4>Close positions on the old contract</h4>
+          <p>If you're holding anything on the expiring contract, flatten it before rollover day. Don't get caught in a contract with no liquidity.</p>
+        </div>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-marker">3</div>
+        <div class="roadmap-content">
+          <h4>Switch to the new contract symbol</h4>
+          <p>On Tradovate, select the new month's contract (e.g. switch from NQH26 to NQM26). Update your charts and order entry.</p>
+        </div>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-marker">4</div>
+        <div class="roadmap-content">
+          <h4>Continue trading as normal</h4>
+          <p>The new contract's price action is essentially identical. There may be a small price gap between old and new contract — this is normal and doesn't affect your P&L going forward.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout yellow">
+      <span class="callout-icon">⚠️</span>
+      <strong>The price gap between contracts:</strong> When you switch from the old to the new contract, you'll notice the new contract trades at a slightly different price. For NQ, this gap is usually just a few points. For GC, it can be $1–3. This is completely normal — it reflects the cost of carry (interest rates, storage for gold). It does <em>not</em> affect your trades on the new contract. Just update your chart and keep going.
+    </div>
+
+    <div class="callout green">
+      <span class="callout-icon">✅</span>
+      <strong>TradingView tip:</strong> Use continuous contract symbols like <span class="highlight-num">NQ1!</span> and <span class="highlight-num">GC1!</span> for your analysis charts. These automatically stitch together the front-month contracts so you always see a clean, uninterrupted chart — no manual switching needed. You only need to switch the actual contract symbol on your execution platform (Tradovate).
+    </div>
+
+    <p>If you're day trading (closing all positions by end of session), rollovers are basically a non-event. You'll just notice that one day you're trading NQH26 and a week later you're trading NQM26. The chart looks the same, the setups are the same, the execution is the same. It's a 30-second task every few months.</p>
+
+    <!-- SECTION 6 - Contract Limits -->
+    <h2 id="contract-limits">No Margin — Just Contract Limits</h2>
+
+    <p>Here's something that'll feel different from Forex: <span class="inline-highlight">most futures prop firms don't use margin requirements at all.</span> Instead of worrying about margin levels, free margin, and margin calls, firms simply cap the total number of contracts you can hold at any time.</p>
+
+    <p>For example, on a <a href="https://lucidtrading.com/ref/vedictrades/" target="_blank">Lucid Trading</a> $50K funded account:</p>
+    
+    <div class="math-block">
+      <div class="equation"><strong>NQ Contract Limits:</strong></div>
+      <div class="equation"><span class="result">4 NQ Mini contracts</span></div>
+      <div class="equation">— or —</div>
+      <div class="equation"><span class="result">40 MNQ Micro contracts</span></div>
+      <div class="equation">(or any combination up to that equivalent)</div>
+    </div>
+
+    <p>That's it. No margin percentage calculations, no worrying about leverage ratios, no "you're at 85% margin usage" warnings. You either have room for another contract or you don't. It's a much cleaner mental model than what you're used to in Forex.</p>
+
+    <div class="callout blue">
+      <span class="callout-icon">💡</span>
+      <strong>Why this is better:</strong> In Forex, margin levels create false confidence. You think you have "available margin" but one spike against you triggers a margin call. With contract limits, you always know exactly how much exposure you can take — and the firm's drawdown rules protect against catastrophic losses instead of a margin system that liquidates you at the worst possible moment.
+    </div>
+
+    <!-- SECTION 7 -->
+    <h2 id="advantages">Why Futures Execution Is Superior</h2>
+    
+    <p>This is the section that'll make you angry you didn't switch sooner. Every structural disadvantage you've been dealing with in Forex either doesn't exist or is dramatically better in futures — whether you're trading NQ or GC.</p>
+    
+    <h3>No Spreads</h3>
+    <p>In Forex, before your trade is even in profit, you're already down the spread — sometimes 1-3 pips on majors, 20-50 cents on XAU/USD, worse on exotics. Every. Single. Trade. <span class="inline-highlight">In futures, the spread is essentially zero.</span> The bid-ask on NQ and GC during regular trading hours is almost always 1 tick — the absolute minimum. On MNQ that's $0.50, on MGC that's $1.00. Compare that to paying $5–15 in spread costs per lot on Forex.</p>
+    
+    <h3>No Slippage (Practically Zero)</h3>
+    <p>NQ and GC are among the most liquid futures contracts in the world. During RTH, volume is enormous. Your market orders fill at the price you see. No requotes, no "price has changed" popups, no mysterious slippage that always goes against you. Limit orders are even better — they fill at your price or don't fill at all.</p>
+    
+    <div class="callout blue">
+      <span class="callout-icon">📊</span>
+      <strong>Liquidity comparison:</strong> NQ trades over $50 billion in notional value daily. Gold futures (GC) trade over $40 billion daily. Your 1-5 Micro contracts are a drop in the ocean — you'll never move the market or get slipped.
+    </div>
+    
+    <h3>No Broker Manipulation</h3>
+    <p>In Forex, most retail brokers run a B-book model — they take the opposite side of your trades. When you lose, they profit. Stop hunting, widened spreads during news, and "connection issues" at the worst possible moments aren't conspiracy theories — they're the business model.</p>
+    
+    <p>Futures are traded on the <strong>CME/COMEX exchanges</strong>. Your broker (Tradovate, NinjaTrader, etc.) is just a gateway. They make money from commissions, not your losses. The order book is public, the execution is transparent, and the price is the price.</p>
+    
+    <h3>No Swap / Overnight Fees</h3>
+    <p>In Forex, holding a position overnight means paying (or occasionally earning) swap. XAU/USD swaps are notoriously expensive. In futures, there are no swap fees. You can hold positions through the session without worrying about rollover costs eating into your profits. The only cost is the commission.</p>
+
+    <h3>Fixed Commission, No Hidden Costs</h3>
+    <p>A typical round-trip commission is around <span class="highlight-num">$0.50–$1.00</span> per Micro contract (MNQ or MGC). That's it. No spread markup, no variable commission tiers, no "raw spread + commission" packages where the math never quite works out.</p>
+
+    <div class="vs-block">
+      <div class="vs-card">
+        <h4>❌ Forex Problems</h4>
+        <ul>
+          <li>Variable spreads</li>
+          <li>Broker dealing desk</li>
+          <li>Slippage on entries/exits</li>
+          <li>Swap fees overnight</li>
+          <li>Pip value varies by pair</li>
+          <li>Account currency conversion</li>
+          <li>B-book conflict of interest</li>
+          <li>XAU/USD spreads of $0.20–0.50</li>
+        </ul>
+      </div>
+      <div class="vs-card">
+        <h4>✅ Futures Reality</h4>
+        <ul>
+          <li>Near-zero bid-ask spread</li>
+          <li>Centralized exchange (CME/COMEX)</li>
+          <li>Clean fills, massive liquidity</li>
+          <li>No overnight fees</li>
+          <li>Fixed $ per tick — always</li>
+          <li>Always denominated in USD</li>
+          <li>Broker profits from commissions only</li>
+          <li>GC spread of just $0.10 (1 tick)</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- SECTION 8 -->
+    <h2 id="no-1-percent">Forget the 1% Rule — Here's What Actually Works</h2>
+    
+    <p>If you're coming from Forex, you've probably heard the "never risk more than 1% of your account per trade" rule a thousand times. It makes sense in theory, and it's a fine starting point for Forex where the execution costs and broker dynamics are working against you.</p>
+    
+    <p>But in futures, <span class="inline-highlight">the game is different because the execution is different.</span></p>
+    
+    <p>When you're not paying spreads on every trade, not getting slipped on entries, and not dealing with a broker who benefits from your losses — your edge is preserved. Every point of edge actually shows up in your P&L instead of being eaten by structural costs.</p>
+
+    <div class="callout yellow">
+      <span class="callout-icon">💡</span>
+      <strong>Think about it this way:</strong> In Forex, if your strategy has a 2-pip edge per trade but you're paying 1.5 pips in spread, your real edge is only 0.5 pips. You <em>need</em> strict risk management because your net expectancy is razor thin. In futures, that full edge hits your account because the execution cost is negligible.
+    </div>
+    
+    <p>This doesn't mean you should YOLO your account. Risk management still matters. But in futures, you can be more flexible:</p>
+    
+    <ul>
+      <li><strong>Risk per trade based on setup quality</strong> — not an arbitrary percentage</li>
+      <li><strong>Scale in/out using Micros</strong> — add 1-2 MNQ or MGC at a time with precision</li>
+      <li><strong>Think in dollar risk, not percentages</strong> — "I'm risking $50" is clearer and more actionable than "I'm risking 0.8% of a $6,250 account"</li>
+      <li><strong>Use the fixed tick value</strong> — you can calculate your exact risk in seconds, no pip calculators needed</li>
+    </ul>
+    
+    <p>The rigid 1% rule was designed for a broken execution environment. In futures, your risk management can be smarter and more adaptive because you're not fighting the house at the same time.</p>
+
+    <div class="quote">
+      "In Forex, half your risk management is just protecting yourself from your broker. In futures, 100% of your risk management is about the market itself."
+    </div>
+
+    <!-- SECTION 9 -->
+    <h2 id="getting-started">Getting Started with Funded Accounts</h2>
+    
+    <p>You don't need $25,000+ in personal capital to trade futures. The prop firm model has completely changed the game — you trade with the firm's capital and keep a share of the profits.</p>
+    
+    <p>If you've done prop firms on the Forex side (FTMO, MyForexFunds, etc.), the futures version is the same concept but with better execution underneath. Most futures prop firms give you accounts to trade NQ, GC, and their Micro variants on the CME with real market data.</p>
+    
+    <div class="roadmap">
+      <div class="roadmap-item">
+        <div class="roadmap-marker">1</div>
+        <div class="roadmap-content">
+          <h4>Pick a prop firm with clear rules</h4>
+          <p>Look for transparent drawdown limits, no hidden rules, and fast payouts. Direct funded accounts (no evaluation phase) are ideal if you already have a strategy.</p>
+        </div>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-marker">2</div>
+        <div class="roadmap-content">
+          <h4>Set up your platform</h4>
+          <p>Most futures prop firms connect through Tradovate or NinjaTrader. Tradovate is browser-based and beginner-friendly.</p>
+        </div>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-marker">3</div>
+        <div class="roadmap-content">
+          <h4>Start with Micros (MNQ or MGC)</h4>
+          <p>Even if you're experienced in Forex, start with Micros. NQ is fast and GC can gap — get a feel for the instruments before sizing up.</p>
+        </div>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-marker">4</div>
+        <div class="roadmap-content">
+          <h4>Trade the strategy, not the instrument</h4>
+          <p>Your Forex strategy likely translates. Support/resistance, order blocks, liquidity sweeps — they all work on NQ and GC. The chart is different, the principles aren't.</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="callout green">
+      <span class="callout-icon">🚀</span>
+      <strong>If you want to skip the evaluation phase</strong>, <a href="https://lucidtrading.com/ref/vedictrades/" target="_blank">Lucid Trading</a> offers direct funded accounts — you get a funded account immediately and start trading NQ, GC, and their Micros from day one. No challenges, no waiting periods. And right now they're running <strong>40% off</strong>.
+    </div>
+
+    <!-- SECTION 10 -->
+    <h2 id="platform">Platform & Charting Setup</h2>
+    
+    <p>The two most popular platforms for futures trading are <strong>Tradovate</strong> and <strong>NinjaTrader</strong>. If you're coming from MT4/MT5 in Forex, Tradovate will feel like the most natural transition — it's clean, web-based, and doesn't require installing legacy desktop software.</p>
+    
+    <div class="table-wrapper">
+      <table>
+        <tr>
+          <th>Feature</th>
+          <th>Tradovate</th>
+          <th>NinjaTrader</th>
+          <th>MT4/MT5 (Forex)</th>
+        </tr>
+        <tr>
+          <td>Web-based</td>
+          <td>✅</td>
+          <td>❌ (Desktop only)</td>
+          <td>Partially</td>
+        </tr>
+        <tr>
+          <td>Commission</td>
+          <td>Low</td>
+          <td>Very low (own license)</td>
+          <td>Varies wildly</td>
+        </tr>
+        <tr>
+          <td>Charting</td>
+          <td>Good</td>
+          <td>Advanced</td>
+          <td>Basic</td>
+        </tr>
+        <tr>
+          <td>DOM / Ladder</td>
+          <td>✅</td>
+          <td>✅</td>
+          <td>❌</td>
+        </tr>
+        <tr>
+          <td>NQ + GC support</td>
+          <td>✅ All CME</td>
+          <td>✅ All CME</td>
+          <td>CFDs only</td>
+        </tr>
+        <tr>
+          <td>Learning curve</td>
+          <td>Easy</td>
+          <td>Moderate</td>
+          <td>Easy</td>
+        </tr>
+      </table>
+    </div>
+    
+    <p>If you're using Tradovate (which most prop firms support), I've put together a step-by-step setup guide that covers everything from connecting your account to placing your first trade:</p>
+    
+    <div class="callout blue">
+      <span class="callout-icon">🔧</span>
+      <strong>Tradovate Setup Guide:</strong> <a href="https://tradovate-guide.vercel.app/" target="_blank">tradovate-guide.vercel.app</a> — covers account connection, chart configuration, order types, and DOM setup for both NQ and GC.
+    </div>
+    
+    <p>For charting, most futures traders use <strong>TradingView</strong> alongside their execution platform. You can chart NQ1! and GC1! (continuous contracts) for analysis while executing on Tradovate.</p>
+    
+    <hr>
+    
+    <h2>Trading Hours: What You Need to Know</h2>
+    
+    <p>Coming from Forex where the market is "24/5," futures have a slightly different schedule — but they're nearly 24 hours as well. NQ and GC share the same electronic session:</p>
+    
+    <div class="math-block">
+      <div class="equation"><strong>Electronic Trading Hours (ETH):</strong></div>
+      <div class="equation">Sunday 6:00 PM – Friday 5:00 PM ET</div>
+      <div class="equation">(15-min break daily from 5:00 PM – 6:00 PM ET)</div>
+      <br>
+      <div class="equation"><strong>Regular Trading Hours (RTH):</strong></div>
+      <div class="equation">NQ: Monday–Friday <span class="result">9:30 AM – 4:00 PM ET</span></div>
+      <div class="equation">GC: Monday–Friday <span class="result">8:20 AM – 1:30 PM ET</span></div>
+      <br>
+      <div class="equation"><strong>Best liquidity & volume:</strong></div>
+      <div class="equation">NQ: <span class="result">9:30 AM – 11:30 AM ET</span> (first 2 hours of RTH)</div>
+      <div class="equation">GC: <span class="result">8:20 AM – 11:00 AM ET</span> (overlaps with London & NY)</div>
+    </div>
+    
+    <div class="callout yellow">
+      <span class="callout-icon">⏰</span>
+      <strong>For Indian traders:</strong> NQ RTH opens at 7:00 PM IST (during US DST) or 8:00 PM IST (standard time). GC RTH opens earlier at ~5:50 PM / 6:50 PM IST. You can do analysis during the day and trade the US sessions in the evening — fits perfectly with an Indian schedule.
+    </div>
+    
+    <hr>
+    
+    <h2>NQ vs. GC — Which Should You Trade?</h2>
+    
+    <p>You don't have to pick one. Many traders watch both and take setups wherever they appear. But here's how they compare personality-wise:</p>
+
+    <div class="vs-block">
+      <div class="vs-card">
+        <h4>📈 NQ (Nasdaq)</h4>
+        <ul>
+          <li>Fast, volatile, high-frequency moves</li>
+          <li>Great for scalping (5-20 pts targets)</li>
+          <li>Driven by tech earnings, market sentiment</li>
+          <li>Choppier intraday — needs quick reflexes</li>
+          <li>$2/point (MNQ) — affordable risk</li>
+          <li>100–300+ points daily range</li>
+        </ul>
+      </div>
+      <div class="vs-card">
+        <h4>🥇 GC (Gold)</h4>
+        <ul>
+          <li>Smoother, trending, directional moves</li>
+          <li>Great for swing-style day trades</li>
+          <li>Driven by Fed, inflation, geopolitics</li>
+          <li>Cleaner trends — patience pays off</li>
+          <li>$10/point (MGC) — bigger per-point value</li>
+          <li>$20–50+ daily range</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout green">
+      <span class="callout-icon">💡</span>
+      <strong>Coming from EUR/USD or GBP/USD?</strong> Try NQ first — the pace and volatility will feel familiar. <strong>Coming from XAU/USD?</strong> GC/MGC is the obvious move — same chart, same setups, massively better execution.
+    </div>
+
+    <hr>
+    
+    <h2>Quick-Start Cheat Sheet</h2>
+    
+    <p>Here's everything distilled into what you need to remember on day one:</p>
+    
+    <div class="table-wrapper">
+      <table>
+        <tr>
+          <th>If You're Used To...</th>
+          <th>In Futures, It's...</th>
+        </tr>
+        <tr>
+          <td>Pips</td>
+          <td><strong>Ticks</strong> and <strong>Points</strong></td>
+        </tr>
+        <tr>
+          <td>Standard lot (indices)</td>
+          <td><strong>1 NQ Mini</strong> ($20/point)</td>
+        </tr>
+        <tr>
+          <td>Micro lot (indices)</td>
+          <td><strong>1 MNQ Micro</strong> ($2/point)</td>
+        </tr>
+        <tr>
+          <td>1 lot XAU/USD</td>
+          <td><strong>1 GC Standard</strong> ($100/point)</td>
+        </tr>
+        <tr>
+          <td>0.1 lot XAU/USD</td>
+          <td><strong>1 MGC Micro</strong> ($10/point)</td>
+        </tr>
+        <tr>
+          <td>Spread cost</td>
+          <td>Basically <strong>zero</strong> — 1 tick during RTH</td>
+        </tr>
+        <tr>
+          <td>Pip calculator</td>
+          <td><strong>Not needed</strong> — tick values are fixed</td>
+        </tr>
+        <tr>
+          <td>Swap fees</td>
+          <td><strong>None</strong></td>
+        </tr>
+        <tr>
+          <td>Margin levels</td>
+          <td><strong>Contract limits</strong> — cleaner & simpler</td>
+        </tr>
+        <tr>
+          <td>MT4 / MT5</td>
+          <td><strong>Tradovate</strong> or NinjaTrader</td>
+        </tr>
+        <tr>
+          <td>"My broker is hunting my stops"</td>
+          <td><strong>CME/COMEX exchange</strong> — no dealing desk</td>
+        </tr>
+      </table>
+    </div>
+    
+    <hr>
+    
+    <h2>Final Thoughts</h2>
+    
+    <p>The transition from Forex to futures is the best move most retail traders never make. Not because Forex strategies don't work — they do. ICT, SMC, price action, order flow — all of it translates to both NQ and GC. The difference is that <span class="inline-highlight">futures give you a fair playing field to execute on</span>.</p>
+    
+    <p>No spreads eating your entries. No slippage on your stops. No broker who profits from your losses. No swap fees on gold positions. Just you, the market, and a transparent order book. When you combine that with the precision of Micro contracts for position sizing, it's hard to justify going back.</p>
+    
+    <p>Start with MNQ or MGC depending on your background. Get comfortable with the speed and the tick structure. Use a prop firm so you're not risking personal capital while you learn. And once the execution difference clicks — and it will, probably on your first trade — you'll wonder why you didn't switch sooner.</p>
+    
+    <div class="subtle-cta">
+      Ready to trade futures with a funded account? <a href="https://lucidtrading.com/ref/vedictrades/" target="_blank">Lucid Trading</a> gives you a funded account with no evaluations — connect to Tradovate and start trading NQ, GC, and their Micros. <strong>40% off right now.</strong> For platform setup, follow the <a href="https://tradovate-guide.vercel.app/" target="_blank">Tradovate Guide</a>.
+    </div>
+    
+    <hr>
+    
+    <div class="toggle" onclick="this.classList.toggle('open')">
+      <div class="toggle-header">NQ Contract Specifications (Reference)</div>
+      <div class="toggle-content">
+        <ul>
+          <li><strong>Exchange:</strong> CME (Globex)</li>
+          <li><strong>NQ Mini tick size:</strong> 0.25 index points = $5.00</li>
+          <li><strong>MNQ Micro tick size:</strong> 0.25 index points = $0.50</li>
+          <li><strong>NQ multiplier:</strong> $20 × Nasdaq-100 Index</li>
+          <li><strong>MNQ multiplier:</strong> $2 × Nasdaq-100 Index</li>
+          <li><strong>Contract size:</strong> NQ = 1 Mini, MNQ = 1/10th Mini</li>
+          <li><strong>Settlement:</strong> Cash settled (no physical delivery)</li>
+          <li><strong>Contract months:</strong> March, June, September, December (H, M, U, Z)</li>
+          <li><strong>Trading hours:</strong> Sun–Fri, 6:00 PM – 5:00 PM ET (23 hrs/day)</li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="toggle" onclick="this.classList.toggle('open')">
+      <div class="toggle-header">GC Contract Specifications (Reference)</div>
+      <div class="toggle-content">
+        <ul>
+          <li><strong>Exchange:</strong> COMEX (CME Group / Globex)</li>
+          <li><strong>GC tick size:</strong> $0.10 = $10.00 per tick</li>
+          <li><strong>MGC tick size:</strong> $0.10 = $1.00 per tick</li>
+          <li><strong>GC multiplier:</strong> $100 per point (100 troy ounces)</li>
+          <li><strong>MGC multiplier:</strong> $10 per point (10 troy ounces)</li>
+          <li><strong>Contract size:</strong> GC = 100 oz gold, MGC = 10 oz gold</li>
+          <li><strong>Settlement:</strong> Physical delivery (but virtually all retail traders close before expiry)</li>
+          <li><strong>Contract months:</strong> February, April, June, August, October, December (G, J, M, Q, V, Z) — front month is most liquid</li>
+          <li><strong>Trading hours:</strong> Sun–Fri, 6:00 PM – 5:00 PM ET (23 hrs/day)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="toggle" onclick="this.classList.toggle('open')">
+      <div class="toggle-header">Forex vs. Futures: Regulation Comparison</div>
+      <div class="toggle-content">
+        <ul>
+          <li><strong>Forex:</strong> OTC market, regulated per country (FCA, ASIC, CySEC, etc.) — enforcement varies</li>
+          <li><strong>Futures:</strong> Centralized exchange, regulated by CFTC (US) with NFA oversight</li>
+          <li><strong>Forex brokers:</strong> Can act as market makers (B-book) — potential conflict of interest</li>
+          <li><strong>Futures brokers:</strong> Act as intermediaries only (FCMs) — no position against you</li>
+          <li><strong>Price transparency:</strong> Forex prices can vary between brokers. Futures have one price on the exchange — the same for everyone.</li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="toggle" onclick="this.classList.toggle('open')">
+      <div class="toggle-header">MNQ Position Sizing Examples</div>
+      <div class="toggle-content">
+        <ul>
+          <li><strong>$50 risk, 10-point SL:</strong> 10 pts × $2/pt = $20/contract → 2 MNQ contracts</li>
+          <li><strong>$100 risk, 10-point SL:</strong> 10 pts × $2/pt = $20/contract → 5 MNQ contracts</li>
+          <li><strong>$100 risk, 20-point SL:</strong> 20 pts × $2/pt = $40/contract → 2 MNQ contracts</li>
+          <li><strong>$200 risk, 10-point SL:</strong> 10 pts × $2/pt = $20/contract → 10 MNQ (or 1 NQ Mini)</li>
+        </ul>
+        <p style="margin-top: 12px; font-size: 14px; color: var(--text-secondary);">Formula: Contracts = Dollar Risk ÷ (Stop Loss in Points × $2)</p>
+      </div>
+    </div>
+
+    <div class="toggle" onclick="this.classList.toggle('open')">
+      <div class="toggle-header">MGC Position Sizing Examples</div>
+      <div class="toggle-content">
+        <ul>
+          <li><strong>$50 risk, $5.00 SL:</strong> $5 × $10/pt = $50/contract → 1 MGC contract</li>
+          <li><strong>$100 risk, $5.00 SL:</strong> $5 × $10/pt = $50/contract → 2 MGC contracts</li>
+          <li><strong>$100 risk, $2.00 SL:</strong> $2 × $10/pt = $20/contract → 5 MGC contracts</li>
+          <li><strong>$500 risk, $5.00 SL:</strong> $5 × $10/pt = $50/contract → 10 MGC (or 1 GC Standard)</li>
+        </ul>
+        <p style="margin-top: 12px; font-size: 14px; color: var(--text-secondary);">Formula: Contracts = Dollar Risk ÷ (Stop Loss in $ × $10)</p>
+      </div>
+    </div>
+    
+    <div class="footer">
+      <p>Written by Vedic Trades • Futures Trading Guide</p>
+    </div>
+  </div>
+  
+  <script>
+    function toggleTheme() {
+      const html = document.documentElement;
+      const currentTheme = html.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', newTheme);
+    }
+    
+    if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+    
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+  </script>
+</body>
+</html>
